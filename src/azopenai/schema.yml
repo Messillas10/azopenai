@@ -1,0 +1,183 @@
+json_schema:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              document_id:
+                type: string
+                description: "ID of the processed document"
+              document_type:
+                type: string
+                enum:
+                  - "CV"
+                  - "NO_CV"
+                description: "Indicates whether the document is a Curriculum Vitae (CV) or not."
+              work_experience:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    role:
+                      type: string
+                      description: "Role performed in the work experience"
+                    company:
+                      type: string
+                      description: "Company name in the work experience"
+                    responsibility:
+                      type: string
+                      description: "Responsibility in the role, indicating all the tasks with detail"
+                    timeframe:
+                      type: string
+                      description: "Timeframe in which each experience took place"
+                    years_experience:
+                      type: number
+                      description: "Years of experience in this role, expressed in decimal format including months (e.g., 2.5 for 2 years and 6 months)."
+                  required:
+                    - role
+                    - company
+                    - responsibility
+                    - timeframe
+                    - years_experience
+                  additionalProperties: false
+                description: "List of the candidate's work experiences"
+              educational_level:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    university:
+                      type: string
+                      description: "Name of the University"
+                    degree_title:
+                      type: string
+                      description: "Name of the Degree"
+                    degree_level:
+                      type: string
+                      enum:
+                        - "GCSE_1-3"
+                        - "GCSE_4-9"
+                        - "A-Level"
+                        - "HNC"
+                        - "HND"
+                        - "BSc"
+                        - "BA"
+                        - "BEng"
+                        - "BBA"
+                        - "BEd"
+                        - "LLB"
+                        - "MBBS"
+                        - "BArch"
+                        - "BFA"
+                        - "BPharm"
+                        - "BCom"
+                        - "MSc"
+                        - "MA"
+                        - "MEng"
+                        - "MBA"
+                        - "MEd"
+                        - "LLM"
+                        - "MArch"
+                        - "MFA"
+                        - "MPharm"
+                        - "MCom"
+                        - "PhD"
+                      description: "Official degree level. Unique representative name per level from the reference table: GCSE_1-3 → RQF 1 / EQF 2 / ISCED 1-2 (GCSE grades 1-3); GCSE_4-9 → RQF 2 / EQF 3 / ISCED 2 (GCSE grades 4-9); A-Level → RQF 3 / EQF 4 / ISCED 3 (A-levels); HNC → RQF 4 / EQF 5 / ISCED 5 (Higher National Certificate); HND → RQF 5 / EQF 5 / ISCED 5 (Higher National Diploma); Bachelor's degrees (RQF 6 / EQF 6 / ISCED 6): BSc (Bachelor of Science), BA (Bachelor of Arts), BEng (Bachelor of Engineering), BBA (Bachelor of Business Administration), BEd (Bachelor of Education), LLB (Bachelor of Laws), MBBS (Bachelor of Medicine, Bachelor of Surgery), BArch (Bachelor of Architecture), BFA (Bachelor of Fine Arts), BPharm (Bachelor of Pharmacy), BCom (Bachelor of Commerce), BTech (Bachelor of Technology); Master's degrees (RQF 7 / EQF 7 / ISCED 7): MSc (Master of Science), MA (Master of Arts), MEng (Master of Engineering), MBA (Master of Business Administration), MEd (Master of Education), LLM (Master of Laws), MArch (Master of Architecture), MFA (Master of Fine Arts), MPharm (Master of Pharmacy), MCom (Master of Commerce); PhD → RQF 8 / EQF 8 / ISCED 8 (Doctor of Philosophy)."
+                    discipline:
+                      type: string
+                      description: "Field of study of the obtained degree"
+                    finished:
+                      type: boolean
+                      description: "Indicates whether the studies are finished (true) or still in progress (False), based on the current date provided in the prompt."
+                    timeframe:
+                      type: string
+                      description: "Timeframe in which the education was pursued, interpret 'Present' or 'Current' based on the current date (current date is not your knowledge cutoff date, its the current date provided in the prompt). If only one date not follow with '-' ',' or similiar is provided, should be considered as end date and the studies as finished (finished: true), without start date"
+                  required:
+                    - university
+                    - degree_title
+                    - degree_level
+                    - discipline
+                    - finished
+                    - timeframe
+                  additionalProperties: false
+                description: "Candidate's educational level"
+              certificates:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    course_name:
+                      type: string
+                      description: "Name of the non-official course or program"
+                    organization:
+                      type: string
+                      description: "Name of the organization that provided the course"
+                    finished:
+                      type: boolean
+                      description: "Indicates whether the course or program was completed (true) or not (False), based on the current date provided in the prompt."
+                    timeframe:
+                      type: string
+                      description: "Timeframe in which the course or program took place"
+                  required:
+                    - course_name
+                    - organization
+                    - finished
+                    - timeframe
+                  additionalProperties: false
+                description: "List of non-official courses or programs taken by the candidate"
+              soft_skills:
+                type: array
+                items:
+                  type: string
+                description: "List of the candidate's soft skills"
+              hard_skills:
+                type: array
+                items:
+                  type: string
+                description: "List of the candidate's hard skills"
+              languages:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    language:
+                      type: string
+                      description: "Name of the language"
+                    level:
+                      type: string
+                      enum:
+                        - "Basic"  # A1, A2,
+                        - "Intermediate"  # B2, B2-, B2+, B1+, B1-, B1+
+                        - "Advanced"  # C1, C1-, C1+
+                        - "Native"  # C2, Proficiency
+                      description: "Level of proficiency in the language. Basic (Beginner, Basic, A1, A2), Intermediate (Intermediate, B1, B1-, B1+, B2, B2-, B2+), Advanced (Advanced, C1, C1-, C1+), Native (Native, C2, Proficiency, Fluent)."
+                    source:
+                      type: string
+                      enum:
+                        - "explicit"
+                      description: "Indicates that the language was explicitly mentioned in the content. Inference is not allowed."
+                  required:
+                    - language
+                    - level
+                    - source
+                  additionalProperties: false
+                description: "List of languages spoken by the candidate and their proficiency level"
+              explanation:
+                type: string
+                description: "Explicitly extract the explanation provided in the content about the steps followed by another model to structure it in earlier stages, without summarizing or altering it. The explanation MUST strictly follow the format [Step 1]  [Step 2] …  [Final Step]. If this format is not followed, the response is invalid and must be corrected."
+            required:
+              - document_id
+              - document_type
+              - work_experience
+              - educational_level
+              - languages
+              - soft_skills
+              - hard_skills
+              - explanation
+              - certificates
+            additionalProperties: false
+      required:
+        - results
+      additionalProperties: false

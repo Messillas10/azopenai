@@ -1,0 +1,1 @@
+from azopenai.cv.profiling import profile_cvs
